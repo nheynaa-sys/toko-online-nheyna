@@ -6,4 +6,102 @@
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-canvas: #F7F5F0;
+    --color-studio: #EFECE4;
+    --color-stadium: #141416;
+    --color-stadium-light: #1F1F23;
+    --color-track: #D92027;
+    --color-track-hover: #B8181F;
+    --color-gold: #D92027;
+    --color-sand: #E0DDD4;
+    --color-slate-ink: #57544D;
+}
+
+@layer utilities {
+    .tabular-nums {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .podium-fade-up {
+        animation: podiumFadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+}
+
+@layer components {
+    .podium-card {
+        @apply rounded-2xl border border-sand bg-white transition-colors duration-200;
+    }
+
+    .podium-input {
+        @apply w-full rounded-xl border border-sand bg-canvas px-3.5 py-2.5 text-sm text-stadium placeholder:text-slate-ink/55 transition-colors focus:border-stadium focus:bg-white focus:outline-none;
+    }
+
+    .podium-label {
+        @apply block font-mono text-[10px] font-bold uppercase tracking-wider text-slate-ink;
+    }
+
+    .podium-btn-dark {
+        @apply inline-flex items-center justify-center rounded-xl bg-stadium px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition-colors hover:bg-track cursor-pointer;
+    }
+
+    .podium-btn-track {
+        @apply inline-flex items-center justify-center rounded-xl bg-track px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition-colors hover:bg-track-hover cursor-pointer;
+    }
+}
+
+@keyframes podiumFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (min-width: 1024px) {
+    #admin-sidebar {
+        width: 17rem;
+    }
+
+    #admin-sidebar[data-collapsed="true"] {
+        width: 5rem;
+    }
+
+    #admin-sidebar[data-collapsed="true"] .sidebar-label,
+    #admin-sidebar[data-collapsed="true"] .sidebar-logo-full,
+    #admin-sidebar[data-collapsed="true"] .sidebar-badge {
+        display: none;
+    }
+
+    #admin-sidebar[data-collapsed="true"] .sidebar-logo-compact {
+        display: block;
+    }
+
+    #admin-sidebar[data-collapsed="true"] .sidebar-header {
+        justify-content: center;
+        gap: 0.5rem;
+        padding-inline: 0.5rem;
+    }
+
+    #admin-sidebar[data-collapsed="true"] .sidebar-nav-link,
+    #admin-sidebar[data-collapsed="true"] .sidebar-profile-link,
+    #admin-sidebar[data-collapsed="true"] .sidebar-logout-btn {
+        justify-content: center;
+        padding-inline: 0.5rem;
+    }
+
+    #admin-sidebar[data-collapsed="true"] .sidebar-chevron-icon {
+        transform: rotate(180deg);
+    }
 }
